@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2638">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manon Courses ✦ Forfait 10 séances</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👟%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+  <noscript>Il faut activer JavaScript pour courir 🏃‍♀️</noscript>
+
+  <div class="bg" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="giant" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ GATE ============ -->
+  <section id="gate" hidden>
+    <div class="gate-bgtext" aria-hidden="true">
+      <span>COURS COURS COURS COURS COURS COURS COURS COURS </span>
+      <span>MANON MANON MANON MANON MANON MANON MANON MANON </span>
+      <span>SOUFFRE SOUFFRE SOUFFRE SOUFFRE SOUFFRE SOUFFRE </span>
+    </div>
+    <div class="bib" id="bib">
+      <i class="pin tl"></i><i class="pin tr"></i><i class="pin bl"></i><i class="pin br"></i>
+      <p class="bib-top">ZONE RÉSERVÉE · COUREUSE UNIQUEMENT</p>
+      <h1 class="bib-title">DOSSARD<br>SECRET</h1>
+      <form id="gateForm" autocomplete="off">
+        <label class="sr" for="gateInput">Mot de passe</label>
+        <input id="gateInput" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="le mot de passe…" enterkeyhint="go">
+        <button class="btn" type="submit">PARTIR ▸</button>
+      </form>
+      <p id="gateMsg" role="status"></p>
+    </div>
+    <div id="countdown" hidden></div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <button id="sndBtn" class="snd" aria-label="Activer / couper le son" hidden>🔊</button>
+
+  <main id="app" hidden>
+    <header class="hero">
+      <div class="marquee m1" aria-hidden="true"><div class="track"></div></div>
+
+      <div class="hero-inner">
+        <p class="kicker">FORFAIT OFFICIEL · 10 SÉANCES · VALABLE 1 AN</p>
+        <h1 class="title">
+          <span class="t-line">MANON</span>
+          <span class="t-line outline">COURSES</span>
+        </h1>
+        <p class="lead">Dix tickets. Dix sorties running. Un Léo qui n’aime pas ça. <b>Aucune négociation.</b></p>
+
+        <div class="run">
+          <div class="run-rail">
+            <div class="run-line"><div class="run-fill" id="runFill"></div></div>
+            <div class="run-dots" id="runDots"></div>
+            <div class="run-ico" id="sufferer"><i>🙂</i></div>
+            <div class="run-ico" id="runner"><i>🏃‍♀️</i></div>
+            <div class="run-ico cat"><i>🐈</i></div>
+          </div>
+          <p id="runLabel" class="run-label"></p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="stOwed">0</b><span>courses dues</span></div>
+          <div class="stat"><b id="stLeft">10</b><span>tickets restants</span></div>
+          <div class="stat abri"><b id="stBonus">0</b><span>bonus 🍑</span></div>
+        </div>
+      </div>
+
+      <div class="marquee m2" aria-hidden="true"><div class="track"></div></div>
+    </header>
+
+    <section class="cards">
+      <h2 class="sec-title">TA CARTE<br><span>À GRATTER</span></h2>
+      <div id="rest" class="rest">
+        <div class="rest-top"><b id="restTitle">LES JAMBES SONT PRÊTES</b><span id="restTime"></span></div>
+        <div class="rest-bar"><i id="restFill"></i></div>
+      </div>
+      <p class="tap-hint">Touche un ticket pour le gratter</p>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <footer class="foot">
+      <button id="finaleBtn" class="btn ghost" hidden>🎉 REVOIR LA FINALE</button>
+      <button id="saveBtn" class="btn ghost">💾 CODE DE SAUVEGARDE</button>
+      <p>Fait avec ❤️ pour La Man · Abricot approuve 🐈</p>
+    </footer>
+  </main>
+
+  <!-- ============ MODALES ============ -->
+  <div id="scratchModal" class="modal" hidden>
+    <div class="scratch-card">
+      <h2 id="scratchTitle" class="sc-title">TICKET</h2>
+      <div id="scratchHolder"></div>
+      <p id="scratchHint" class="sc-hint"></p>
+      <p class="sc-pct">gratté : <b id="scratchPct">0 %</b></p>
+      <button id="scratchLater" class="btn ghost">PLUS TARD</button>
+    </div>
+  </div>
+
+  <div id="wheelModal" class="modal wheel-modal" hidden>
+    <div class="wheel-card">
+      <p class="w-kicker">AVANT DE VALIDER…</p>
+      <h2 class="w-title">LA ROUE DU DESTIN</h2>
+      <p class="w-odds" id="wOdds"></p>
+      <div class="wheel-wrap">
+        <div class="w-pointer"></div>
+        <div class="w-rot" id="wheelRot"></div>
+        <div class="w-hub">🐈</div>
+      </div>
+      <p class="w-result" id="wResult" role="status"></p>
+      <button id="wSpin" class="btn">LANCER LA ROUE</button>
+    </div>
+  </div>
+
+  <div id="saveModal" class="modal" hidden>
+    <div class="save-card">
+      <h2>CODE DE SAUVEGARDE</h2>
+      <p class="small">Copie ce code pour retrouver ta progression sur un autre téléphone.</p>
+      <textarea id="saveCode" readonly rows="3"></textarea>
+      <button id="saveCopy" class="btn">COPIER</button>
+      <p class="small">Restaurer depuis un code :</p>
+      <textarea id="restoreCode" rows="3" placeholder="MC1-…"></textarea>
+      <button id="restoreBtn" class="btn">RESTAURER</button>
+      <p id="saveMsg" class="small" role="status"></p>
+      <button id="saveClose" class="btn ghost">FERMER</button>
+    </div>
+  </div>
+
+  <section id="finale" hidden>
+    <div class="fin-medal">🏅</div>
+    <h2 class="fin-1">
+      <div class="fin-line">BRAVO,</div>
+      <div class="fin-line">TU AS ÉPUISÉ</div>
+      <div class="fin-line">LE FORFAIT</div>
+    </h2>
+    <p class="fin-2">JPP, ON REMET ÇA PEUT-ÊTRE L’ANNÉE PROCHAINE…</p>
+    <p class="fin-3">MAIS CE SOIR<br>C’EST <em>RACLETTE</em> PARTY 🧀</p>
+    <p class="fin-sign">— Léo &amp; Abricot 🐈</p>
+    <button id="finClose" class="btn">FERMER</button>
+  </section>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/confetti.browser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/phrases.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
