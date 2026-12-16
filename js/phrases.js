@@ -102,7 +102,7 @@ window.PHRASES = {
     ', abriks a mangé mes baskets.',', faut que j\'en garde un peu pour le tennis.',
     ', je ne sens plus mes genoux (c’est pas bon signe).',
     ', j’ai besoin d’un câlin avant.',
-    ', je négocie avec mes ischios, ils sont durs en affaires.', 'Ptit Dexter en attendant ?'
+    ', je négocie avec mes ischios, ils sont durs en affaires.', ', Ptit Dexter en attendant ?'
   ],
   refuseSingles: [
     "C'est l'heure de GTA !", "T'es une malade mentale.", "On peut jouer à Zenith sinon ??",
