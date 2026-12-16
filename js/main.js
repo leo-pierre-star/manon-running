@@ -42,6 +42,7 @@
 
   /* ---------- Entrée dans le site ---------- */
   function enterApp(firstTime) {
+    document.title = 'Manon Courses ✦ Forfait 10 séances';
     document.body.classList.remove('is-locked');
     $('#app').hidden = false;
     $('#sndBtn').hidden = false;
