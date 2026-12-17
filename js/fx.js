@@ -112,7 +112,6 @@ window.Fx = (function () {
 
     gsap.set(band, { rotation: rand(-4, 4), top: '50%', yPercent: -50 });
     gsap.set(els, { opacity: 0 });
-    Sound.whoosh();
 
     const tl = gsap.timeline({ onComplete: () => band.remove() });
     tl.fromTo(band, { clipPath: fromLeft ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
@@ -122,7 +121,7 @@ window.Fx = (function () {
         { opacity: 0, scale: 1.8, y: -30 },
         {
           opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'power4.in',
-          onComplete: () => { Sound.pop(); Fx.screenShake(4); }
+          onComplete: () => { Sound.thud(); Fx.screenShake(4); }
         }, 0.3 + i * 0.28);
     });
     tl.to({}, { duration: 1.1 })

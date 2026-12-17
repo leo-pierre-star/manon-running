@@ -59,7 +59,7 @@ window.Wheel = (function () {
       spin.disabled = false;
       modal.hidden = false;
       gsap.fromTo(card, { y: 80, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)' });
-      Sound.whoosh();
+      Sound.thud();
 
       let stage = 'ready';
       let lastSlice = -1;

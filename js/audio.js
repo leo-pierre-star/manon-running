@@ -112,7 +112,11 @@ window.Sound = (function () {
       tone({ f: 1046, t: 1.2, v: 0.25, delay: 1.1, type: 'triangle' });
       tone({ f: 784, t: 1.2, v: 0.2, delay: 1.1, type: 'triangle' });
     },
-    pop() { tone({ f: 400, f2: 900, t: 0.12, v: 0.2 }); }
+    pop() { tone({ f: 400, f2: 900, t: 0.12, v: 0.2 }); },
+    thud() {
+      tone({ f: 150, f2: 70, t: 0.16, v: 0.22 });
+      tone({ f: 620, f2: 420, t: 0.06, v: 0.05, type: 'triangle' });
+    }
   };
 
   function setMuted(m) {

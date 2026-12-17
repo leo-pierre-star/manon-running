@@ -226,6 +226,9 @@ window.Cards = (function () {
     const hint = $('#scratchHint');
     const pct = $('#scratchPct');
     const later = $('#scratchLater');
+    const next = $('#scratchContinue');
+    next.hidden = true;
+    next.disabled = false;
     holder.innerHTML = '';
     const big = buildTicket(i, true);
     holder.appendChild(big);
@@ -237,7 +240,7 @@ window.Cards = (function () {
     modal.hidden = false;
     gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.25 });
     gsap.fromTo(big, { y: 120, scale: 0.7, rotation: -6, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.5)' });
-    Sound.whoosh();
+    Sound.thud();
 
     await U.sleep(60);
 
@@ -246,6 +249,16 @@ window.Cards = (function () {
     });
 
     later.onclick = async () => { await close(); busy = false; };
+
+    function offerWheel() {
+      next.hidden = false;
+      next.onclick = async () => {
+        next.disabled = true;
+        next.hidden = true;
+        Sound.unlock();
+        await resolve();
+      };
+    }
 
     async function afterScratch() {
       const st = S();
@@ -258,8 +271,8 @@ window.Cards = (function () {
       const r = big.getBoundingClientRect();
       Fx.burst(r.left + r.width / 2, r.top + r.height * 0.6, 90);
       later.hidden = true;
-      await U.sleep(1100);
-      await resolve();
+      await U.sleep(500);
+      offerWheel();
     }
 
     async function resolve() {
@@ -297,8 +310,8 @@ window.Cards = (function () {
 
     if (resume) {
       canvas.style.display = 'none';
-      await U.sleep(900);
-      await resolve();
+      pct.textContent = '100 %';
+      offerWheel();
       return;
     }
 
